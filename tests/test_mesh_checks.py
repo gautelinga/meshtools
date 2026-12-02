@@ -29,7 +29,7 @@ def test_the_package_import_loads_no_dependency():
     """`import meshtools` loads its own metadata only: every name loads on first use."""
     code = ("import sys, meshtools\n"
             "heavy = {'numpy', 'scipy', 'numba', 'h5py', 'meshio', 'mpi4py', 'dolfin',\n"
-            "         'matplotlib', 'meshpy', 'skimage', 'femtools'}\n"
+            "         'matplotlib', 'meshpy', 'skimage', 'feluga'}\n"
             "print(sorted(heavy & {m.split('.')[0] for m in sys.modules}))\n")
     env = dict(os.environ, PYTHONPATH=ROOT + os.pathsep + os.environ.get("PYTHONPATH", ""))
     out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True,

@@ -12,7 +12,7 @@ boundary plane has nothing on the other side of it to be shared with. So the fac
 on a plane are exactly the on-plane vertices of the tets with three of them there.
 
 It is fast at any size. An XDMF file with its data in HDF5 is read with
-`femtools.xdmfread` (gzip chunks inflated on a thread pool), and the tets are scanned a
+`feluga.xdmfread` (gzip chunks inflated on a thread pool), and the tets are scanned a
 chunk-row at a time by one parallel numba kernel that marks those with three or four
 vertices in a boundary plane; only those few are kept. The nodes and triangles are
 matched by sorting arrays rather than through Python dictionaries. Other files are read
@@ -24,7 +24,7 @@ import numpy as np
 import meshio
 from numba import njit, prange
 
-from femtools import xdmfread
+from feluga import xdmfread
 
 TOL = 1e-8
 

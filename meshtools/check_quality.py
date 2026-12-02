@@ -27,7 +27,7 @@ angle's percentiles, and how many tets are within 5 / 10 / 15 degrees of flat), 
 radius-edge ratio, the total volume, and, given the beads (`beads=(box, centres,
 radii)`), how far the solid-surface vertices are from their spheres.
 
-It is fast at any size: the files are read with `femtools.xdmfread` (gzip chunks
+It is fast at any size: the files are read with `feluga.xdmfread` (gzip chunks
 inflated on a thread pool) and every tetrahedron is measured by one numba kernel, in
 parallel, a chunk-row of the file at a time. Distributions are kept as histograms, so
 percentiles are to the bin (0.001 degree; 1e-4 in log10 of the radius-edge ratio);
@@ -40,7 +40,7 @@ import numpy as np
 from numba import njit, prange
 from scipy.spatial import cKDTree
 
-from femtools import xdmfread
+from feluga import xdmfread
 
 # What stokes-beadpack's bead-pack builds, any packing in any mode at either resolution
 # its suite is run at, have comfortably cleared. Over the eighteen cases at h=0.1: mean

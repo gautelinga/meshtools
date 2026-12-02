@@ -28,7 +28,7 @@ setup(
         "h5py",
         "scipy",
         "numba",
-        "femtools @ git+https://github.com/gautelinga/femtools@2026.2.0",
+        "feluga @ git+https://github.com/gautelinga/feluga@8aa0fbb74a737edc54df32ce84849060d0f24e92",
     ],
     description="Various useful tools for meshing",
     long_description=long_description,

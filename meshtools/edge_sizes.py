@@ -10,7 +10,7 @@ mesher's bound `vmax`. A boundary triangle is on the solid surface where its mar
 
 Each vertex's higher-numbered neighbours are gathered and deduplicated in parallel
 (numba), the k-d tree is queried on every thread, and the mesh is read with
-`femtools.xdmfread`: the same edges, lengths and percentiles as numpy's row-wise unique
+`feluga.xdmfread`: the same edges, lengths and percentiles as numpy's row-wise unique
 over all six edges of every tet, without its time and memory.
 """
 import os
@@ -20,7 +20,7 @@ import numpy as np
 from numba import njit, prange
 from scipy.spatial import cKDTree
 
-from femtools import xdmfread
+from feluga import xdmfread
 
 PAIRS = np.array([(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)])
 BINS = ((0, 0.5), (0.5, 1), (1, 2), (2, 4), (4, 99))

@@ -1,4 +1,5 @@
 import os
+import socket
 from .cmd import mpi_is_root, mpi_barrier
 import numpy as np
 import dolfin as df
@@ -93,9 +94,16 @@ def save_mesh(file_in, file_out, rotate=False, rotate_xz=False,
         h5_file.close()
 
 
+def _tmpfile():
+    """ A name in the current directory that no other running script uses, the same
+    on every rank. """
+    return df.MPI.comm_world.bcast("tmp_{}_{}.h5".format(socket.gethostname(), os.getpid()))
+
+
 def numpy_to_dolfin(nodes, elements, delete_tmp=True):
-    """ Convert nodes and elements to a dolfin mesh object. """
-    tmpfile = "tmp.h5"
+    """ Convert nodes and elements to a dolfin mesh object, through a temporary
+    file in the current directory (kept, as tmp.h5, if not delete_tmp). """
+    tmpfile = _tmpfile() if delete_tmp else "tmp.h5"
 
     dim = nodes.shape[1]
     npts = elements.shape[1]
@@ -123,7 +131,7 @@ def numpy_to_dolfin(nodes, elements, delete_tmp=True):
                 "mesh/topology", data=elements, dtype='int64')
             coordinates = h5f.create_dataset(
                 "mesh/coordinates", data=nodes, dtype='float64')
-            topology.attrs["celltype"] = np.string_(celltype_str)
+            topology.attrs["celltype"] = np.bytes_(celltype_str)
             topology.attrs["partition"] = np.array([0], dtype='uint64')
 
     mpi_barrier()
@@ -147,10 +155,11 @@ def dolfin_file_to_numpy(mesh_file):
 
 
 def dolfin_to_numpy(mesh):
-    tmpfile = "tmp.h5"
+    tmpfile = _tmpfile()
     with df.HDF5File(mesh.mpi_comm(), tmpfile, "w") as h5f:
         h5f.write(mesh, "mesh")
     nodes, elements = dolfin_file_to_numpy(tmpfile)
+    mpi_barrier()
     remove_safe(tmpfile)
     return nodes, elements
 

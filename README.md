@@ -23,6 +23,18 @@ check("mesh.xdmf", [2.0, 2.0, 0.3])         # periodic in the box [0, L]?
 `feluga.xdmfread` reads such a file's datasets with their gzip chunks inflated on a
 thread pool, and the connectivity a chunk-row at a time.
 
+## gmsh models as arrays
+
+```python
+from feluga.dolfin_layout import write_mesh_arrays
+from meshtools.gmsh_arrays import check_periodic, mesh_arrays
+
+gmsh.model.mesh.generate(2)
+nodes, cells = mesh_arrays(2)               # the current model's; unused nodes left out
+check_periodic(nodes, 0, -L / 2, L / 2)     # raises unless the two ends carry the same nodes
+write_mesh_arrays("mesh.h5", nodes, cells)  # dolfin's HDF5 layout, without dolfin
+```
+
 ## Tests
 
 ```bash

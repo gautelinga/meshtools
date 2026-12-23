@@ -17,6 +17,8 @@ _FROM = {
     "generate_tetgen_input": "io",
     "save_mesh": "io",
     "numpy_to_dolfin": "io",
+    "mesh_arrays": "gmsh_arrays",
+    "check_periodic": "gmsh_arrays",
     "mpi_comm": "cmd",
     "mpi_barrier": "cmd",
     "mpi_rank": "cmd",
@@ -67,6 +69,8 @@ __all__ = [
     "generate_tetgen_input",
     "save_mesh",
     "numpy_to_dolfin",
+    "mesh_arrays",
+    "check_periodic",
     #
     "mpi_comm",
     "mpi_barrier",
